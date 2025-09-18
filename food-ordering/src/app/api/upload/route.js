@@ -10,8 +10,8 @@ export async function POST(req) {
     const s3Client = new S3Client({
       region: "ap-southeast-2",
       credentials: {
-        accessKeyId: process.env.AWS_ACCESS_KEY,
-        secretAccessKey: process.env.AWS_SECRET_KEY,
+        accessKeyId: process.env.AWS_ACCESS_KEY_NEW,
+        secretAccessKey: process.env.AWS_SECRET_KEY_NEW,
       },
     });
 
@@ -34,6 +34,7 @@ export async function POST(req) {
         Body: buffer,
       })
     );
+    
 
     const link = "https://" + bucket + ".s3.amazonaws.com/" + newFileName;
     return Response.json(link);
